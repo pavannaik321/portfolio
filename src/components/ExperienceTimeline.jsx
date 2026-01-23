@@ -43,9 +43,20 @@ export default function ExperienceTimeline() {
       ],
     },
     {
+      role: "Flutter Developer Intern",
+      company: "Celebrare",
+      location: "Ajmer, Rajasthan, India · Remote",
+      date: "Aug 2024 – Jan 2025",
+      skills: "Flutter · Riverpod · Provider",
+      points: [
+        "Build an app where you can create animated wedding cards.",
+        "Majorly working on drag and drop functionality of the text canvas.",
+      ],
+    },
+    {
       role: "Frontend Developer",
       company: "DashClicks",
-      location: "Remote · USA",
+      location: "Fort Lauderdale, Florida, United States · Remote",
       date: "May 2024 – Jul 2024",
       skills: "Next.js",
       points: ["Worked on Sales Funnel, InstaReports, and InstaSites modules."],
@@ -61,7 +72,7 @@ export default function ExperienceTimeline() {
     {
       role: "Digital Marketing Intern",
       company: "Mood Indigo, IIT Bombay",
-      location: "Remote",
+      location: "Delhi, India · Remote",
       date: "Aug 2022 – Jan 2023",
       skills: "SEO · Analytics",
       points: ["Worked on digital campaigns and analytics for large events."],
