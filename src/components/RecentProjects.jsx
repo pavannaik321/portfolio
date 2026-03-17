@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import AnimatedSection from "@/components/AnimatedSection";
 
 export default function RecentProjects() {
   const [showAll, setShowAll] = useState(false);
@@ -71,26 +72,32 @@ export default function RecentProjects() {
   const visibleProjects = showAll ? projects : projects.slice(0, 3);
 
   return (
-    <section className="mt-28">
+    <section className="mt-20 sm:mt-28" aria-label="Recent Projects">
       {/* TITLE */}
-      <div>
-        <h3 className="text-[72px] font-extrabold leading-none tracking-tight">
+      <AnimatedSection>
+        <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-[#F46C38] uppercase mb-5">
+          <span className="w-8 h-px bg-[#F46C38]" />
+          Portfolio
+        </span>
+        <h3 className="text-[44px] sm:text-[60px] lg:text-[72px] font-extrabold leading-none tracking-tight">
           RECENT
         </h3>
-        <h4 className="text-[72px] font-extrabold leading-none tracking-tight text-white/20">
+        <h4 className="text-[44px] sm:text-[60px] lg:text-[72px] font-extrabold leading-none tracking-tight text-white/20">
           PROJECTS
         </h4>
-      </div>
+      </AnimatedSection>
 
       {/* LIST */}
-      <div className="mt-20 space-y-10">
+      <div className="mt-12 sm:mt-20 space-y-6 sm:space-y-10">
         {visibleProjects.map((p, i) => (
-          <ProjectRow key={i} {...p} />
+          <AnimatedSection key={i} delay={i * 60}>
+            <ProjectRow {...p} />
+          </AnimatedSection>
         ))}
       </div>
 
       {/* SHOW MORE */}
-      <div className="mt-20 flex justify-center">
+      <AnimatedSection className="mt-12 sm:mt-20 flex justify-center">
         <button
           onClick={() => setShowAll(!showAll)}
           className="
@@ -98,12 +105,12 @@ export default function RecentProjects() {
             border border-white/15
             text-sm font-medium text-white/70
             transition-all duration-300
-            hover:border-[#F46C38] hover:text-[#F46C38]
+            hover:border-[#F46C38] hover:text-[#F46C38] hover:shadow-[0_0_20px_rgba(244,108,56,0.2)]
           "
         >
-          {showAll ? "Show Less Projects" : "Show More Projects"}
+          {showAll ? "Show Less Projects" : "Show More Projects →"}
         </button>
-      </div>
+      </AnimatedSection>
     </section>
   );
 }
@@ -111,28 +118,37 @@ export default function RecentProjects() {
 function ProjectRow({ image, title, subtitle, active }) {
   return (
     <div
-      className={`relative rounded-2xl px-8 py-6 flex items-center justify-between transition
+      className={`group relative rounded-2xl px-4 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-4 transition-all duration-300 cursor-pointer
         ${active ? "bg-white/5" : "bg-transparent hover:bg-white/5"}
+        hover:border-white/10 border border-transparent
       `}
     >
       {/* LEFT */}
-      <div className="flex items-center gap-8">
+      <div className="flex items-center gap-4 sm:gap-8 flex-1 min-w-0">
         {/* IMAGE */}
-        <div className="w-[96px] h-[96px] rounded-xl overflow-hidden bg-[#1a1a1a]">
-          <img src={image} alt={title} className="w-full h-full object-cover" />
+        <div className="w-[72px] h-[72px] sm:w-[96px] sm:h-[96px] rounded-xl overflow-hidden bg-[#1a1a1a] flex-shrink-0">
+          <img
+            src={image}
+            alt={title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
         </div>
 
         {/* TEXT */}
-        <div>
-          <h5 className="text-[28px] font-semibold leading-none">{title}</h5>
-          <p className="mt-3 max-w-2xl text-sm text-white/50 leading-relaxed">
+        <div className="min-w-0">
+          <h5 className="text-[18px] sm:text-[24px] lg:text-[28px] font-semibold leading-none">
+            {title}
+          </h5>
+          <p className="mt-2 sm:mt-3 max-w-2xl text-xs sm:text-sm text-white/50 leading-relaxed line-clamp-2 sm:line-clamp-none">
             {subtitle}
           </p>
         </div>
       </div>
 
       {/* ARROW */}
-      <div className="text-[#F46C38] text-xl">↗</div>
+      <div className="text-[#F46C38] text-xl flex-shrink-0 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200">
+        ↗
+      </div>
     </div>
   );
 }

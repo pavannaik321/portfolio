@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import AnimatedSection from "@/components/AnimatedSection";
 
 export default function ExperienceTimeline() {
   const [showAll, setShowAll] = useState(false);
@@ -45,18 +46,18 @@ export default function ExperienceTimeline() {
     {
       role: "Flutter Developer Intern",
       company: "Celebrare",
-      location: "Ajmer, Rajasthan, India · Remote",
+      location: "Ajmer, Rajasthan · Remote",
       date: "Aug 2024 – Jan 2025",
       skills: "Flutter · Riverpod · Provider",
       points: [
-        "Build an app where you can create animated wedding cards.",
-        "Majorly working on drag and drop functionality of the text canvas.",
+        "Built an app where you can create animated wedding cards.",
+        "Worked on drag and drop functionality of the text canvas.",
       ],
     },
     {
       role: "Frontend Developer",
       company: "DashClicks",
-      location: "Fort Lauderdale, Florida, United States · Remote",
+      location: "Fort Lauderdale, Florida · Remote",
       date: "May 2024 – Jul 2024",
       skills: "Next.js",
       points: ["Worked on Sales Funnel, InstaReports, and InstaSites modules."],
@@ -82,35 +83,43 @@ export default function ExperienceTimeline() {
   const visibleExperiences = showAll ? experiences : experiences.slice(0, 3);
 
   return (
-    <section className="mt-32">
+    <section className="mt-20 sm:mt-32" aria-label="Experience Timeline">
       {/* TITLE */}
-      <div className="mb-24">
-        <h2 className="text-[72px] font-extrabold leading-none tracking-tight">
-          EXPERIENCE
-        </h2>
-        <h3 className="text-[72px] font-extrabold leading-none tracking-tight text-white/20">
-          JOURNEY
-        </h3>
-      </div>
+      <AnimatedSection>
+        <div className="mb-12 sm:mb-24">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-[#F46C38] uppercase mb-5">
+            <span className="w-8 h-px bg-[#F46C38]" />
+            Career
+          </span>
+          <h2 className="text-[44px] sm:text-[60px] lg:text-[72px] font-extrabold leading-none tracking-tight">
+            EXPERIENCE
+          </h2>
+          <h3 className="text-[44px] sm:text-[60px] lg:text-[72px] font-extrabold leading-none tracking-tight text-white/20">
+            JOURNEY
+          </h3>
+        </div>
+      </AnimatedSection>
 
       {/* TIMELINE */}
-      <div className="relative space-y-20">
+      <div className="relative space-y-6 sm:space-y-12">
         {visibleExperiences.map((exp, i) => (
-          <TimelineItem key={i} {...exp} />
+          <AnimatedSection key={i} delay={i * 80}>
+            <TimelineItem {...exp} />
+          </AnimatedSection>
         ))}
       </div>
 
-      {/* SHOW MORE BUTTON */}
-      <div className="mt-24 flex justify-center">
+      {/* SHOW MORE */}
+      <AnimatedSection className="mt-12 sm:mt-24 flex justify-center">
         <button
           onClick={() => setShowAll(!showAll)}
           className="
             group flex items-center gap-3
             px-8 py-4 rounded-full
             border border-white/15
-            text-white/80 font-medium
+            text-white/80 font-medium text-sm
             transition-all duration-300
-            hover:border-[#F46C38] hover:text-[#F46C38]
+            hover:border-[#F46C38] hover:text-[#F46C38] hover:shadow-[0_0_20px_rgba(244,108,56,0.2)]
           "
         >
           {showAll ? "Show Less" : "Show More Experience"}
@@ -122,50 +131,53 @@ export default function ExperienceTimeline() {
             ↓
           </span>
         </button>
-      </div>
+      </AnimatedSection>
     </section>
   );
 }
 
-function TimelineItem({
-  role,
-  company,
-  location,
-  date,
-  skills,
-  points,
-  active,
-}) {
+function TimelineItem({ role, company, location, date, skills, points, active }) {
   return (
-    <div className="relative">
-      {/* remove DOT */}
-      {/* <div
-        className={`absolute -left-[38px] top-2 w-4 h-4 rounded-full ${
-          active ? "bg-[#F46C38]" : "bg-white/20"
+    <div
+      className={`relative rounded-2xl px-5 sm:px-10 py-6 sm:py-8 border transition-all duration-300 group
+        ${
+          active
+            ? "bg-white/5 border-[#F46C38]/25 hover:border-[#F46C38]/50"
+            : "bg-white/3 border-white/8 hover:border-white/16"
         }`}
-      />
+    >
       {active && (
-        <div className="absolute -left-[44px] top-[-4px] w-8 h-8 rounded-full bg-[#F46C38]/20 blur-xl" />
+        <div className="absolute -top-3 left-6 sm:left-10">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-[#F46C38] text-white">
+            <span className="w-1.5 h-1.5 rounded-full bg-white blink-dot" />
+            Current Role
+          </span>
+        </div>
       )}
 
-      {/* CARD */}
-      <div className="rounded-2xl px-10 py-8 bg-white/5 border border-white/10 hover:border-[#F46C38]/40 transition">
-        <h4 className="text-2xl font-semibold">
-          {role} · <span className="text-white/70">{company}</span>
-        </h4>
-        <p className="mt-1 text-sm text-white/40">
-          {location} • {date}
-        </p>
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex-1 min-w-0">
+          <h4 className="text-lg sm:text-2xl font-semibold leading-snug">
+            {role}
+            <span className="text-white/60 font-normal"> · {company}</span>
+          </h4>
+          <p className="mt-1 text-xs sm:text-sm text-white/40">
+            {location} &bull; {date}
+          </p>
 
-        <ul className="mt-6 space-y-2 text-white/60 text-sm">
-          {points.map((p, i) => (
-            <li key={i}>• {p}</li>
-          ))}
-        </ul>
+          <ul className="mt-4 sm:mt-6 space-y-1.5 sm:space-y-2 text-white/60 text-xs sm:text-sm">
+            {points.map((p, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <span className="text-[#F46C38] mt-0.5 flex-shrink-0">•</span>
+                {p}
+              </li>
+            ))}
+          </ul>
 
-        <p className="mt-4 text-xs text-white/40">
-          <span className="text-white/60">Tech:</span> {skills}
-        </p>
+          <p className="mt-3 sm:mt-4 text-xs text-white/40">
+            <span className="text-white/60 font-medium">Tech:</span> {skills}
+          </p>
+        </div>
       </div>
     </div>
   );
